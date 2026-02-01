@@ -1,0 +1,26 @@
+export const theme = {
+  colors: {
+    bg: "#F6FAFF",
+    card: "#FFFFFF",
+    text: "#0B0B0B",
+    muted: "#667085",
+    mutedSoft: "rgba(102, 112, 133, 0.39)",
+    border: "rgba(0,0,0,0.08)",
+    accent: "#111111",
+    accentSoft: "rgba(17,17,17,0.08)",
+    danger: "#D92D20",
+    summer: "#F5C400",
+    winter: "#00C2A8",
+    spring: "#F5C400",
+    autumn: "#FF7A45",
+    blueAction: "#1D4ED8",
+  },
+  radius: {
+    xl: 28,
+    lg: 22,
+    md: 16,
+    sm: 12,
+    pill: 999,
+  },
+  spacing: (n: number) => n * 8,
+};

@@ -1,6 +1,4 @@
-# Welcome to your Expo app 👋
-
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+# Welcome to the UK Bank Holidays App 👋
 
 ## Get started
 
@@ -16,35 +14,60 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+# UK Bank Holidays – React Native (Expo)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+A React Native application built with Expo (SDK 54) that displays upcoming UK bank holidays and allows users to edit, delete, cache, and add them to their device calendar.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+This project was completed as part of a React Native task, focusing on clean architecture, modern Expo routing patterns, and user-friendly interactions.
 
-## Get a fresh project
+---
 
-When you're ready, run:
+## Features
 
-```bash
-npm run reset-project
-```
+### Core Requirements
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+- Fetches official UK bank holidays from:
+  https://www.gov.uk/bank-holidays.json
+- Merges holidays from:
+  - England & Wales
+  - Scotland
+  - Northern Ireland
+- Deduplicates holidays by **date + title**
+- Displays the next **5 unique holidays within the next 6 months**
+- Tap a holiday to edit:
+  - Title
+  - Date (validated to remain within the 6-month window)
+- Changes persist locally during the app session
+- Add holidays to the device’s native calendar
 
-## Learn more
+### Additional Features
 
-To learn more about developing your project with Expo, look at the following resources:
+- Pull-to-refresh
+- Offline support with cached data
+- Confirmation modal before saving changes
+- Swipe gestures to edit or delete holidays
+- Subtle animations and transitions
+- Region filtering via tabs
+- Graceful handling of denied permissions
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+---
 
-## Join the community
+## Tech Stack
 
-Join our community of developers creating universal apps.
+- Expo SDK 54
+- React Native
+- Expo Router (file-based routing)
+- react-native-gesture-handler
+- expo-calendar
+- @react-native-async-storage/async-storage
+- @react-native-community/netinfo
+- Jest
+- @testing-library/react-native
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+No UI component libraries were used. All styling is implemented using `StyleSheet`.
+
+---
+
+## Author
+
+Built by Richard.
